@@ -1,8 +1,9 @@
 name: Triggers
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   hello:
