@@ -1,8 +1,8 @@
 name: Triggers
 
 on:
-  push:
-    tags: ['v*']
+  schedule:
+    - cron: '*/5 * * * *'
 
 jobs:
   hello:
