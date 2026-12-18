@@ -13,6 +13,14 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --no-restore
 
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: |
+            HelloApp/bin/Debug/net8.0/  
+            HelloApp.Tests/bin/Debug/net8.0/
+
   test:
     needs: build
     runs-on: ubuntu-latest
@@ -21,4 +29,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - run: dotnet test
+
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: build-output
+          
+      - run: dotnet test -- no-build
