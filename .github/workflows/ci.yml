@@ -1,7 +1,9 @@
 name: CI
 
-on: [push, pull_request]
-
+on: 
+  push:
+    branches: [ main ]
+     
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,7 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '11.0.x'
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
       - run: dotnet restore
       - run: dotnet build --no-restore
 
@@ -21,8 +26,8 @@ jobs:
         with:
           name: build-output
           path: |
-            HelloApp/bin/Debug/net8.0/  
-            HelloApp.Tests/bin/Debug/net8.0/
+            HelloApp/bin/Debug/net11.0/
+            HelloApp.Tests/bin/Debug/net11.0/
 
   test:
     needs: build
@@ -31,11 +36,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Download build output
         uses: actions/download-artifact@v4
         with:
           name: build-output
 
-      - run: dotnet test -- no-build
+      - run: dotnet test --no-build
