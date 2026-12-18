@@ -1,0 +1,17 @@
+name: Caller
+
+on:
+  workflow_dispatch:
+
+jobs:
+  call-build:
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      dotnet-version: '10.0.x'
+
+  show-output:
+    needs: call-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print version from reusable workflow
+        run: echo "Build used .NET ${{ needs.call-build.outputs.build-version }}"
